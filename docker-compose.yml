@@ -1,12 +1,10 @@
-version: '3.9'
-
 services:
   nginx:
     image: nginx:alpine
     container_name: nginx_proxy
+    restart: unless-stopped
     ports:
-       - "8443:443"
-       - "8080:80"
+      - "80:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
@@ -17,10 +15,12 @@ services:
 
   web1:
     build: .
+    image: ecell_web:latest
     container_name: nextjs_app
     volumes:
       - ./prisma:/app/prisma  
     working_dir: /app
+    restart: unless-stopped
     entrypoint: ["./entrypoint.sh"]
     environment:
       - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
@@ -32,10 +32,12 @@ services:
 
   web2:
     build: .
+    image: ecell_web:latest
     container_name: nextjs_app2
     volumes:
       - ./prisma:/app/prisma  
     working_dir: /app
+    restart: unless-stopped
     entrypoint: ["./entrypoint.sh"]
     environment:
       - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
@@ -57,19 +59,19 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - pgdata:/var/lib/postgresql/data
-    ports:
-      - '5432:5432'
     networks:
       - app-network
   db_backup:
     image: postgres:15
     container_name: postgres_backup
+    restart: unless-stopped
     depends_on:
       - db
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - ./backup:/backups
     networks:
@@ -78,15 +80,15 @@ services:
       bash -c "
         echo '🚀 Database backup service started';
         while true; do
-          echo '📦 Running backup at' $(date);
-          BACKUP_FILE=/backups/backup_$(date +%Y%m%d_%H%M%S).sql.gz;
-          pg_dump -h db -U ${POSTGRES_USER} ${POSTGRES_DB} | gzip > $BACKUP_FILE;
-          echo '✅ Backup saved to' $BACKUP_FILE;
+          echo '📦 Running backup at' $$(date);
+          BACKUP_FILE=/backups/backup_$$(date +%Y%m%d_%H%M%S).sql.gz;
+          pg_dump -h db -U ${POSTGRES_USER} ${POSTGRES_DB} | gzip > $$BACKUP_FILE;
+          echo '✅ Backup saved to' $$BACKUP_FILE;
           # Keep only the 5 latest backups
           ls -t /backups/backup_*.sql.gz | tail -n +6 | xargs -r rm --;
           echo '🧹 Old backups cleaned up';
           echo '⏳ Sleeping for 3 weeks...';
-          sleep $((21*24*60*60));  # 3 weeks
+          sleep $$((21*24*60*60));  # 3 weeks
         done
       "
 volumes:

@@ -1,13 +1,17 @@
-FROM node:latest
+FROM node:22-bookworm
 
 WORKDIR /app
 
+COPY package.json package-lock.json ./
+RUN npm ci
+
 COPY . .
 
-RUN npm install
 RUN npx prisma generate
 RUN npm run build
+RUN chmod +x ./entrypoint.sh
 
+ENV NODE_ENV=production
 EXPOSE 3000
 
-CMD [ "npm", "run", "start" ]
+CMD [ "./entrypoint.sh" ]

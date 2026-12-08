@@ -46,7 +46,7 @@
 5. To access any container:
     - docker exec -it <container_id> bash 
 6. To access database:
-    - docker exec -it postgres_db psql -U E_Cell -d E_Cell_Website
+    - docker compose exec db psql -U $POSTGRES_USER -d $POSTGRES_DB
 
 
 

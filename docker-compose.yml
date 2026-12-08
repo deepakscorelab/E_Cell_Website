@@ -1,10 +1,11 @@
+name: esummit27
+
 services:
   nginx:
     image: nginx:alpine
-    container_name: nginx_proxy
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "${HTTP_PORT:-80}:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
@@ -16,7 +17,6 @@ services:
   web1:
     build: .
     image: ecell_web:latest
-    container_name: nextjs_app
     volumes:
       - ./prisma:/app/prisma  
     working_dir: /app
@@ -33,7 +33,6 @@ services:
   web2:
     build: .
     image: ecell_web:latest
-    container_name: nextjs_app2
     volumes:
       - ./prisma:/app/prisma  
     working_dir: /app
@@ -51,7 +50,6 @@ services:
 
   db:
     image: postgres:15
-    container_name: postgres_db
     restart: always
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -63,7 +61,6 @@ services:
       - app-network
   db_backup:
     image: postgres:15
-    container_name: postgres_backup
     restart: unless-stopped
     depends_on:
       - db

@@ -42,3 +42,6 @@ next-env.d.ts
 
 /generated/prisma
 .env
+
+# keep the template, ignore real env files
+!.env.example

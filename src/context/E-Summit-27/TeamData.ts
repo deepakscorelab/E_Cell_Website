@@ -160,9 +160,9 @@ export const headMembers: Member[] = [
     "email": ""
   },
   {
-    "name": "Himanshu Puri",
+    "name": "Rajat Kuldeep",
     "position": "Sponsorship Head",
-    "image": "edition27/team/himanshu-puri.webp",
+    "image": "edition27/team/rajat-kuldeep.webp",
     "linkedin": "",
     "email": ""
   },
@@ -177,13 +177,6 @@ export const headMembers: Member[] = [
     "name": "Gaurav",
     "position": "Workshop & Hackathon Head",
     "image": "edition27/team/gaurav.webp",
-    "linkedin": "",
-    "email": ""
-  },
-  {
-    "name": "Makarand Dhepe",
-    "position": "Workshop & Hackathon Head",
-    "image": "edition27/team/makarand-dhepe.webp",
     "linkedin": "",
     "email": ""
   },
@@ -247,6 +240,13 @@ export const headMembers: Member[] = [
     "name": "Prakhar",
     "position": "Startup Expo & Investors Arena Head",
     "image": "edition27/team/prakhar.webp",
+    "linkedin": "",
+    "email": ""
+  },
+  {
+    "name": "Jasmeet Singh Chopra",
+    "position": "Startup Expo & Investors Arena Head",
+    "image": "edition27/team/jasmeet-singh-chopra.webp",
     "linkedin": "",
     "email": ""
   },

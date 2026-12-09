@@ -1,4 +1,5 @@
 /** Data for the E-Summit'27 Sponsorship page. */
+import { asset } from "./constants";
 
 /** sponsors/sponsor-01.webp … sponsor-31.webp (white-background logos in public/E-Summit-27/). */
 export const PAST_SPONSOR_LOGOS: string[] = Array.from(
@@ -89,8 +90,8 @@ export const SPONSOR_TIERS: SponsorTier[] = [
   },
 ];
 
-// TODO: put the sponsorship brochure PDF link here. If empty, the download button is hidden.
-export const BROCHURE_URL = "";
+/** Sponsorship brochure PDF (public/E-Summit-27/edition27/). If empty, the download button is hidden. */
+export const BROCHURE_URL = asset("edition27/sponsorship-brochure.pdf");
 
 export type Step = { title: string; text: string };
 

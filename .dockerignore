@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+backup
+preview
+tests
+docs
+generated
+.env
+.env.*
+!.env.example

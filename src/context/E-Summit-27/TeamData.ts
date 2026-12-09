@@ -150,21 +150,27 @@ export const headMembers: Member[] = [
     "position": "Sponsorship Head",
     "image": "edition27/team/vineet-kumar.webp",
     "linkedin": "",
-    "email": ""
+    "email": "",
+    "phoneDisplay": "+91 9999605069",
+    "phoneTel": "+919999605069"
   },
   {
     "name": "Lakshya Sachdeva",
     "position": "Sponsorship Head",
     "image": "edition27/team/lakshya-sachdeva.webp",
     "linkedin": "",
-    "email": ""
+    "email": "",
+    "phoneDisplay": "+91 9871980946",
+    "phoneTel": "+919871980946"
   },
   {
-    "name": "Himanshu Puri",
+    "name": "Rajat Kuldeep",
     "position": "Sponsorship Head",
-    "image": "edition27/team/himanshu-puri.webp",
+    "image": "edition27/team/rajat-kuldeep.webp",
     "linkedin": "",
-    "email": ""
+    "email": "",
+    "phoneDisplay": "+91 8078655278",
+    "phoneTel": "+918078655278"
   },
   {
     "name": "Anil Maloth",
@@ -177,13 +183,6 @@ export const headMembers: Member[] = [
     "name": "Gaurav",
     "position": "Workshop & Hackathon Head",
     "image": "edition27/team/gaurav.webp",
-    "linkedin": "",
-    "email": ""
-  },
-  {
-    "name": "Makarand Dhepe",
-    "position": "Workshop & Hackathon Head",
-    "image": "edition27/team/makarand-dhepe.webp",
     "linkedin": "",
     "email": ""
   },
@@ -247,6 +246,13 @@ export const headMembers: Member[] = [
     "name": "Prakhar",
     "position": "Startup Expo & Investors Arena Head",
     "image": "edition27/team/prakhar.webp",
+    "linkedin": "",
+    "email": ""
+  },
+  {
+    "name": "Jasmeet Singh Chopra",
+    "position": "Startup Expo & Investors Arena Head",
+    "image": "edition27/team/jasmeet-singh-chopra.webp",
     "linkedin": "",
     "email": ""
   },

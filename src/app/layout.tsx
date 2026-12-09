@@ -10,8 +10,19 @@ import AuthProvider from "@/context/AuthProvider";
 
 
 
+// The site is served under /e-cell/ on iitrpr.ac.in, so the tab icon must use that prefix too
+// (a plain "/favicon.ico" would point at the college's own site root).
+const ICON_PREFIX = process.env.NODE_ENV === "production" ? "/e-cell" : "";
+
 export const metadata: Metadata = {
   title: "E-Cell IIT Ropar",
+  icons: {
+    icon: [
+      { url: `${ICON_PREFIX}/E-Summit-27/favicon.ico`, sizes: "any" },
+      { url: `${ICON_PREFIX}/E-Summit-27/icon-512.png`, type: "image/png", sizes: "512x512" },
+    ],
+    apple: `${ICON_PREFIX}/E-Summit-27/apple-icon.png`,
+  },
 };
 
 const geistSans = Geist({

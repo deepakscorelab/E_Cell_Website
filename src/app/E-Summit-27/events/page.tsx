@@ -16,7 +16,7 @@ export default function EventsPage() {
           <p className="e27-label mb-4">{EVENT_DATES} · {VENUE}</p>
           <SplitHeading className="e27-heading text-5xl sm:text-7xl">Explore <span className="text-white">events</span></SplitHeading>
           <p className="mx-auto mt-6 max-w-2xl text-[var(--e27-muted)]">15 highlighted events, from startup challenges to live entertainment. All events are free for everyone. Individual event schedules will be announced.</p>
-          <a href={asset("edition27/brochure.pdf")} target="_blank" rel="noopener noreferrer" className="e27-btn e27-btn-ghost mt-6"><Download size={16} aria-hidden="true" /> Event brochure</a>
+          <a href={asset("edition27/brochure.pdf")} target="_blank" rel="noopener noreferrer" className="e27-btn e27-btn-ghost mt-6"><Download size={16} aria-hidden="true" /> E-Summit Brochure</a>
         </Reveal>
         <ul className="e27-event-grid">
           {highlightedEvents.map((ev, i) => <li key={ev.id}><Reveal delay={(i % 3) * 0.07} className="h-full"><EventCard27 event={ev} showImage /></Reveal></li>)}

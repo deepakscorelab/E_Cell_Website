@@ -1,13 +1,18 @@
-FROM node:latest
+FROM node:22-bookworm
 
 WORKDIR /app
 
+COPY package.json package-lock.json ./
+RUN npm ci
+
 COPY . .
 
-RUN npm install
 RUN npx prisma generate
-RUN npm run build
+# Cap Node memory so the build fits on small (2 GB) servers.
+RUN NODE_OPTIONS=--max-old-space-size=1536 npm run build
+RUN chmod +x ./entrypoint.sh
 
+ENV NODE_ENV=production
 EXPOSE 3000
 
-CMD [ "npm", "run", "start" ]
+CMD [ "./entrypoint.sh" ]

@@ -6,3 +6,6 @@ preview
 tests
 docs
 generated
+.env
+.env.*
+!.env.example

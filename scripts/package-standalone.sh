@@ -16,4 +16,8 @@ cp -r node_modules/prisma "$OUT/node_modules/prisma"
 cp -r node_modules/@prisma/. "$OUT/node_modules/@prisma/"
 cp -r node_modules/.prisma "$OUT/node_modules/.prisma" 2>/dev/null || true
 tar czf "$OUT.tar.gz" "$OUT"
-ls -lh "$OUT.tar.gz"
+# Small update bundle: only what changes between releases (app code + E-Summit-27 files).
+# node_modules, prisma and generated stay as installed from the full bundle.
+rm -f esummit27-update.tar.gz
+tar czf esummit27-update.tar.gz -C "$OUT" server.js package.json .next public/E-Summit-27
+ls -lh "$OUT.tar.gz" esummit27-update.tar.gz

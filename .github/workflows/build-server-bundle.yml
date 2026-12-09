@@ -28,7 +28,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete esummit27-latest --cleanup-tag -y || true
-          gh release create esummit27-latest esummit27-build.tar.gz \
+          gh release create esummit27-latest esummit27-build.tar.gz esummit27-update.tar.gz \
             --target "$GITHUB_SHA" --prerelease \
             --title "E-Summit 2027 server bundle" \
             --notes "Built from commit $GITHUB_SHA. Download on the server; see docs/server-deploy.md."

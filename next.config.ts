@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import path from "path"
 
 const nextConfig: NextConfig = {
+  // Set NEXT_OUTPUT=standalone to produce a self-contained server (used by the GitHub build for the campus server).
+  output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   images: {
     remotePatterns: [
       {

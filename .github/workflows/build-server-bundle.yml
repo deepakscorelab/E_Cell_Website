@@ -1,0 +1,34 @@
+name: Build server bundle
+# Builds the site on GitHub's machines so a small server only has to download one file.
+on:
+  push:
+    branches: [claude/project-thread-87yfjn]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run build
+        env:
+          NEXT_OUTPUT: standalone
+      - run: ./scripts/package-standalone.sh
+      - name: Publish bundle as a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete esummit27-latest --cleanup-tag -y || true
+          gh release create esummit27-latest esummit27-build.tar.gz \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "E-Summit 2027 server bundle" \
+            --notes "Built from commit $GITHUB_SHA. Download on the server; see docs/server-deploy.md."

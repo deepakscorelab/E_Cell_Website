@@ -56,6 +56,15 @@ export default function BecomeSponsor() {
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-white">{m.name}</p>
                         <p className="text-xs text-white/65">{m.position}</p>
+                        {m.phoneTel && (
+                          <a
+                            href={`tel:${m.phoneTel}`}
+                            aria-label={`Call ${m.name}, ${m.phoneDisplay}`}
+                            className="mt-0.5 inline-block text-xs text-[var(--e27-lavender)] hover:underline"
+                          >
+                            {m.phoneDisplay}
+                          </a>
+                        )}
                       </div>
                       <div className="flex shrink-0 gap-2">
                         {m.linkedin && (
@@ -67,6 +76,15 @@ export default function BecomeSponsor() {
                             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(245,212,254,0.35)] text-[var(--e27-lavender)] transition-transform hover:-translate-y-0.5"
                           >
                             <FaLinkedinIn size={15} aria-hidden="true" />
+                          </a>
+                        )}
+                        {m.phoneTel && (
+                          <a
+                            href={`tel:${m.phoneTel}`}
+                            aria-label={`Call ${m.name}`}
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(245,212,254,0.35)] text-[var(--e27-lavender)] transition-transform hover:-translate-y-0.5"
+                          >
+                            <Phone size={15} aria-hidden="true" />
                           </a>
                         )}
                         {m.email && (
